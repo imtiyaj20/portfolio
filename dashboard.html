@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Portfolio</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="dashboard-body" style="display: none;"> <!-- Hidden until auth is checked -->
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar glass-panel">
+            <div class="sidebar-header">
+                <h2>Admin<span class="gradient-text">Panel</span></h2>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#overview" class="sidebar-link active" data-target="overview-section">
+                    <i class="fas fa-chart-pie"></i> Overview
+                </a>
+                <a href="#projects" class="sidebar-link" data-target="projects-section">
+                    <i class="fas fa-project-diagram"></i> Manage Projects
+                </a>
+                <a href="#testimonials" class="sidebar-link" data-target="testimonials-section">
+                    <i class="fas fa-comments"></i> Testimonials
+                </a>
+                <a href="#messages" class="sidebar-link" data-target="messages-section">
+                    <i class="fas fa-envelope"></i> Messages
+                </a>
+                <a href="index.html" class="sidebar-link target-blank">
+                    <i class="fas fa-external-link-alt"></i> View Site
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <button id="logoutBtn" class="btn btn-outline btn-block">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <header class="dashboard-topbar glass-panel">
+                <div class="topbar-left">
+                    <button id="mobileMenuToggle" class="mobile-toggle"><i class="fas fa-bars"></i></button>
+                    <h1 id="currentSectionTitle">Submitting Systems</h1>
+                </div>
+                <div class="topbar-right">
+                    <div class="admin-profile">
+                        <div class="admin-avatar"><i class="fas fa-user-astronaut"></i></div>
+                        <span id="adminEmail">loading...</span>
+                    </div>
+                </div>
+            </header>
+
+            <div class="dashboard-content">
+                <!-- Overview Section -->
+                <section id="overview-section" class="dash-section active">
+                    <div class="stats-grid">
+                        <div class="stat-card glass-panel">
+                            <div class="stat-icon"><i class="fas fa-project-diagram"></i></div>
+                            <div class="stat-info">
+                                <h3>Total Projects</h3>
+                                <p id="totalProjectsCount" class="stat-value">0</p>
+                            </div>
+                        </div>
+                        <div class="stat-card glass-panel">
+                            <div class="stat-icon"><i class="fas fa-comments"></i></div>
+                            <div class="stat-info">
+                                <h3>Testimonials</h3>
+                                <p id="totalTestimonialsCount" class="stat-value">0</p>
+                            </div>
+                        </div>
+                        <div class="stat-card glass-panel">
+                            <div class="stat-icon"><i class="fas fa-envelope"></i></div>
+                            <div class="stat-info">
+                                <h3>Messages</h3>
+                                <p id="totalMessagesCount" class="stat-value">0</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="charts-container glass-panel mt-4">
+                        <h3>Analytics Overview</h3>
+                        <canvas id="analyticsChart"></canvas>
+                    </div>
+                </section>
+
+                <!-- Project Management Section -->
+                <section id="projects-section" class="dash-section">
+                    <div class="section-header">
+                        <h2>Manage Projects</h2>
+                        <button id="addProjectBtn" class="btn btn-primary"><i class="fas fa-plus"></i> Add New</button>
+                    </div>
+
+                    <div class="glass-panel mt-2">
+                        <div class="table-responsive">
+                            <table class="data-table" id="projectsTable">
+                                <thead>
+                                    <tr>
+                                        <th>Image</th>
+                                        <th>Title</th>
+                                        <th>Category</th>
+                                        <th>Tech Stack</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="projectsTableBody">
+                                    <!-- Dynamic rows -->
+                                    <tr>
+                                        <td colspan="5" class="text-center">Loading...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Project Modal -->
+                <div id="projectModal" class="modal">
+                    <div class="modal-content glass-panel">
+                        <div class="modal-header">
+                            <h3 id="modalTitle">Add Project</h3>
+                            <button class="close-modal" id="closeProjectModal"><i class="fas fa-times"></i></button>
+                        </div>
+                        <form id="projectForm">
+                            <input type="hidden" id="projectId">
+                            <div class="form-group">
+                                <label for="projectTitle">Project Title</label>
+                                <input type="text" id="projectTitle" required placeholder="e.g. AI Automation Tool">
+                            </div>
+                            <div class="form-group">
+                                <label for="projectCategory">Category</label>
+                                <select id="projectCategory" class="form-select" required>
+                                    <option value="web">Web App</option>
+                                    <option value="ai">AI Integration</option>
+                                    <option value="ecommerce">E-Commerce</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="projectDesc">Description</label>
+                                <textarea id="projectDesc" rows="3" required
+                                    placeholder="Short description..."></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="projectImage">Image URL</label>
+                                <input type="url" id="projectImage" required placeholder="https://...">
+                            </div>
+                            <div class="form-group">
+                                <label for="projectTech">Tech Stack (comma separated)</label>
+                                <input type="text" id="projectTech" required placeholder="HTML, CSS, JS, Firebase">
+                            </div>
+                            <div class="form-group">
+                                <label for="projectLive">Live Link (optional)</label>
+                                <input type="url" id="projectLive" placeholder="https://...">
+                            </div>
+                            <div class="form-group">
+                                <label for="projectGithub">GitHub Link (optional)</label>
+                                <input type="url" id="projectGithub" placeholder="https://github.com/...">
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-block mt-3">Save Project</button>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script type="module" src="js/firebase-config.js"></script>
+    <script type="module" src="js/dashboard.js"></script>
+</body>
+
+</html>
